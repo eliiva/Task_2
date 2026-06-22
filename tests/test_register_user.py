@@ -2,6 +2,7 @@ import pytest
 import allure
 from helpers import send_register_user_request, generate_new_user_data
 from data import wrong_payload_for_register
+from errors import USER_EXIST_ERROR, MISSING_REGISTER_PARAMS_ERROR
 
 class TestRegisterUser:
 
@@ -34,7 +35,7 @@ class TestRegisterUser:
 
         assert response.status_code == 403
         assert response_data['success'] == False
-        assert response_data['message'] == 'User already exists'
+        assert response_data['message'] == USER_EXIST_ERROR
 
     @allure.title('Проверка неуспешного создания пользователя, когда не переданы обязательные параметры')
     @allure.description('Отправляем запрос и проверяем статус и содержимое ответа')
@@ -45,4 +46,4 @@ class TestRegisterUser:
 
         assert response.status_code == 403
         assert response_data['success'] == False
-        assert response_data['message'] == 'Email, password and name are required fields'
+        assert response_data['message'] == MISSING_REGISTER_PARAMS_ERROR

@@ -1,5 +1,6 @@
 import allure
 from helpers import send_create_order_request, send_get_user_orders_request
+from errors import USER_UNAUTHORISED_ERROR
 
 class TestGetUserOrders:
 
@@ -33,4 +34,4 @@ class TestGetUserOrders:
 
         assert response.status_code == 401
         assert response_data['success'] == False
-        assert response_data['message'] == 'You should be authorised'
+        assert response_data['message'] == USER_UNAUTHORISED_ERROR

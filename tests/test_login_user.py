@@ -1,6 +1,7 @@
 import allure
 from helpers import send_login_user_request
 from utils import generate_random_string
+from errors import WRONG_EMAIL_PASSWORD_ERROR
 
 class TestLoginUser:
     
@@ -33,7 +34,7 @@ class TestLoginUser:
 
         assert response.status_code == 401
         assert response_data['success'] == False
-        assert response_data['message'] == 'email or password are incorrect'
+        assert response_data['message'] == WRONG_EMAIL_PASSWORD_ERROR
 
     @allure.title('Проверка неуспешного логина пользователя когда не передан пароль')
     @allure.description('Отправляем запрос и проверяем статус и содержимое ответа')
@@ -47,7 +48,7 @@ class TestLoginUser:
 
         assert response.status_code == 401
         assert response_data['success'] == False
-        assert response_data['message'] == 'email or password are incorrect'
+        assert response_data['message'] == WRONG_EMAIL_PASSWORD_ERROR
 
     @allure.title('Проверка неуспешного логина пользователя когда не передан логин')
     @allure.description('Отправляем запрос и проверяем статус и содержимое ответа')
@@ -61,4 +62,4 @@ class TestLoginUser:
 
         assert response.status_code == 401
         assert response_data['success'] == False
-        assert response_data['message'] == 'email or password are incorrect'
+        assert response_data['message'] == WRONG_EMAIL_PASSWORD_ERROR

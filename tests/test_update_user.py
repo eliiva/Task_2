@@ -2,6 +2,7 @@ import pytest
 import allure
 from helpers import send_update_user_data_request
 from data import payload_for_update_user_data
+from errors import USER_UNAUTHORISED_ERROR
 
 class TestUpdateUserData:
 
@@ -28,4 +29,4 @@ class TestUpdateUserData:
 
         assert response.status_code == 401
         assert response_data['success'] == False
-        assert response_data['message'] == 'You should be authorised'
+        assert response_data['message'] == USER_UNAUTHORISED_ERROR

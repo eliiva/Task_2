@@ -1,5 +1,6 @@
 import allure
 from helpers import send_create_order_request
+from errors import EMPTY_INGREDIENT_ERROR
 
 class TestOrderCreate:
 
@@ -49,7 +50,7 @@ class TestOrderCreate:
         response_data = response.json()
 
         assert response.status_code == 400
-        assert response_data['message'] == 'Ingredient ids must be provided'
+        assert response_data['message'] == EMPTY_INGREDIENT_ERROR
 
     @allure.title('Проверка неуспешного создания заказа с невалидным хешем ингредиентов')
     @allure.description('Отправляем запрос и проверяем статус и содержимое ответа')
