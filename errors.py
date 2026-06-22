@@ -1,0 +1,5 @@
+EMPTY_INGREDIENT_ERROR = 'Ingredient ids must be provided'
+USER_UNAUTHORISED_ERROR = 'You should be authorised'
+WRONG_EMAIL_PASSWORD_ERROR = 'email or password are incorrect'
+USER_EXIST_ERROR = 'User already exists'
+MISSING_REGISTER_PARAMS_ERROR = 'Email, password and name are required fields'
